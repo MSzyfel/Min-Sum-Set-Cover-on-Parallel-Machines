@@ -1,0 +1,29 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.vtc
+
+# Common generated PDFs for this project
+/main.pdf
+/main_arxiv.pdf
+
+# Temporary/editor files
+*.tmp
+*.swp
+*.swo
+*~
+.vscode/
