@@ -1,0 +1,164 @@
+
+\documentclass[a4paper,UKenglish,cleveref, autoref, thm-restate]{lipics-v2021}
+
+\input{macros.tex}
+
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\SetArgSty{textnormal}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{decorations.pathreplacing,positioning,calc,arrows.meta}
+%This is a template for producing LIPIcs articles. 
+%See lipics-v2021-authors-guidelines.pdf for further information.
+%for A4 paper format use option "a4paper", for US-letter use option "letterpaper"
+%for british hyphenation rules use option "UKenglish", for american hyphenation rules use option "USenglish"
+%for section-numbered lemmas etc., use "numberwithinsect"
+%for enabling cleveref support, use "cleveref"
+%for enabling autoref support, use "autoref"
+%for anonymousing the authors (e.g. for double-blind review), add "anonymous"
+%for enabling thm-restate support, use "thm-restate"
+%for enabling a two-column layout for the author/affilation part (only applicable for > 6 authors), use "authorcolumns"
+%for producing a PDF according the PDF/A standard, add "pdfa"
+
+%\pdfoutput=1 %uncomment to ensure pdflatex processing (mandatatory e.g. to submit to arXiv)
+%\hideLIPIcs  %uncomment to remove references to LIPIcs series (logo, DOI, ...), e.g. when preparing a pre-final version to be uploaded to arXiv or another public repository
+
+%\graphicspath{{./graphics/}}%helpful if your graphic files are in another directory
+
+\bibliographystyle{plainurl}% the mandatory bibstyle
+
+\title{Min-Sum Set Cover on Parallel Machines} %TODO Please add
+
+%\titlerunning{Dummy short title} %TODO optional, please use if title is longer than one line
+
+\author{Michał {Szyfelbein}}{Gdańsk University of Technology, Poland}{michal.szyfelbein@pg.edu.pl}{https://orcid.org/https://orcid.org/0009-0009-9894-9671}{}%TODO mandatory, please use full name; only 1 author per \author macro; first two parameters are mandatory, other parameters can be empty. Please provide at least the name of the affiliation and the country. The full address is optional. Use additional curly braces to indicate the correct name splitting when the last name consists of multiple name parts.
+
+% \author{Dariusz Dereniowski\footnote{Optional footnote, e.g. to mark corresponding author}}{Gdańsk University of Technology, [optional: Address], Poland}{joanrpublic@dummycollege.org}{[orcid]}{[funding]}
+
+\authorrunning{M. Szyfelbein} %TODO mandatory. First: Use abbreviated first/middle names. Second (only in severe cases): Use first author plus 'et al.'
+
+\Copyright{Michał Szyfelbein} %TODO mandatory, please use full first names. LIPIcs license is "CC-BY";  http://creativecommons.org/licenses/by/3.0/
+
+\ccsdesc[100]{\textcolor{red}{Replace ccsdesc macro with valid one}} %TODO mandatory: Please choose ACM 2012 classifications from https://dl.acm.org/ccs/ccs_flat.cfm 
+
+\keywords{Parallel Min Sum Set Cover, Approximation Algorithms, Scheduling} %TODO mandatory; please add comma-separated list of keywords
+
+\category{} %optional, e.g. invited paper
+
+\relatedversion{} %optional, e.g. full version hosted on arXiv, HAL, or other respository/website
+%\relatedversiondetails[linktext={opt. text shown instead of the URL}, cite=DBLP:books/mk/GrayR93]{Classification (e.g. Full Version, Extended Version, Previous Version}{URL to related version} %linktext and cite are optional
+
+%\supplement{}%optional, e.g. related research data, source code, ... hosted on a repository like zenodo, figshare, GitHub, ...
+%\supplementdetails[linktext={opt. text shown instead of the URL}, cite=DBLP:books/mk/GrayR93, subcategory={Description, Subcategory}, swhid={Software Heritage Identifier}]{General Classification (e.g. Software, Dataset, Model, ...)}{URL to related version} %linktext, cite, and subcategory are optional
+
+%\funding{(Optional) general funding statement \dots}%optional, to capture a funding statement, which applies to all authors. Please enter author specific funding statements as fifth argument of the \author macro.
+
+\acknowledgements{The author thanks Dariusz Dereniowski for valuable discussions and feedback.}%optional
+
+%\nolinenumbers %uncomment to disable line numbering
+
+
+
+%Editor-only macros:: begin (do not touch as author)%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\EventEditors{John Q. Open and Joan R. Access}
+\EventNoEds{2}
+\EventLongTitle{42nd Conference on Very Important Topics (CVIT 2016)}
+\EventShortTitle{CVIT 2016}
+\EventAcronym{CVIT}
+\EventYear{2016}
+\EventDate{December 24--27, 2016}
+\EventLocation{Little Whinging, United Kingdom}
+\EventLogo{}
+\SeriesVolume{42}
+\ArticleNo{23}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\maketitle
+
+%TODO mandatory: add short abstract of the document
+\input{sections/abstract.tex}
+\input{sections/introduction.tex}
+\input{sections/preliminaries.tex}
+\input{sections/pmssc.tex}
+\input{sections/pds.tex}
+\input{sections/pmc.tex}
+\input{sections/precedence.tex}
+%\input{sections/conclusions.tex}
+
+% \section{$\br{1-1/e-\epsilon}$-approximation for $\ProblemBRDSC$}
+
+% In this section we present an $\br{1-1/e-\epsilon}$-approximation FPRAS for $\ProblemBRDSC$. We start by showing a novel ILP formulation for $\ProblemBRDSC$. We modify the standard LP for the set cover problem, by adding time-indexed variables and constraints to capture the release dates of the sets. We then show how to round the solution of the LP relaxation of the ILP to obtain a constant factor approximation algorithm for $\ProblemBRDSC$.
+
+% \subsection{ILP formulation of $\ProblemBRDSC$}
+
+% Let $x_{S,t}$ be a binary variable that is equal to $1$ if set $S$ is selected at time $t$, and $0$ otherwise. Let $y_u$ be a binary variable that is equal to $1$ if element $u\in \cU$ is covered by the selected sets, and $0$ otherwise. The ILP formulation of $\ProblemBRDSC$ can be written as follows:
+% \begin{align*}
+%     \max \sum_{u \in \cU} y_u & \\
+%     \text{s. t.} \quad & \sum_{S \ni u} \sum_{t \geq r_S}^B x_{S,t} \geq y_u \quad \forall u \in \cU \\
+%     \sum_{S\colon r\br{S}\leq t} x_{S, t} & \leq 1 \quad \forall t \in [B] \\
+%     x_{S,t} & \in \{0,1\} \quad \forall S \in \cS, t \in [B] \\
+%     y_u & \in \{0,1\} \quad \forall u \in \cU
+% \end{align*}
+
+% The first constraint ensures that if an element $u$ is covered, then it must be covered by at least one set $S$ that is selected at a time $t\geq r\br{S}$. The second constraint ensures that at most one set can be selected at any given time. The objective function maximizes the number of covered elements.
+
+% \subsection{Rounding the LP relaxation}
+% To obtain a $\br{1-1/e-\epsilon}$-approximation algorithm for $\ProblemBRDSC$, we can use the following rounding scheme. We first solve the LP relaxation of the ILP formulation, which allows the variables $x_{S,t}$ and $y_u$ to take values in the range $[0,1]$. Then for every $t\in [B]$ we select some set $S$ to occupy time $t$ with probability $x_{S,t}$ or we leave this time slot empty with probability $1-\sum_{S\colon r\br{S}\leq t} x_{S,t}$. If any set occurs more than once, we keep only one occurrence and remove the others. This way we obtain a feasible solution $\cC$ for $\ProblemBRDSC$.
+% We repeat this rounding step $\cl{\frac{2-2/e}{\epsilon^2}\cdot\ln n}$ times, and select the best solution $\cC$ among the obtained ones.
+
+% \begin{algorithm2e}[h]
+% \caption{$\br{1-1/e-\epsilon}$-approximation for $\ProblemBRDSC$}
+% \KwIn{Universe $\cU$, collection $\cS$, budget $B$, release dates $\{r(S)\}_{S\in\cS}$, $\epsilon > 0$}
+% \KwOut{A feasible solution $\cC$, a sequence of sets from $\cS$}
+% Solve the LP relaxation of the ILP to obtain values $x_{S,t}$ and $y_u$\;
+% $\cC \leftarrow \langle\rangle$\;
+% \For{$i \leftarrow 1$ \KwTo $\cl{\frac{2-2/e}{\epsilon^2}\cdot\ln n}$}{
+%     $\cC_i \leftarrow \langle\rangle$\;
+%     \For{each $t \in [B]$}{
+%         With probability $x_{S,t}$ select set $S$ for slot $t$ (for each $S$ with $r(S)\leq t$), or set $\emptyset$ with probability $1 - \sum_{S\colon r(S)\leq t} x_{S,t}$\;
+%         \If{a set $S$ was selected}{
+%             Add $(S,t)$ to $\cC_i$\;
+%         }
+%     }
+%     Remove all but the first occurrence of each set from $\cC_i$\;
+%     \If{$\spr{\cov(\cC_i)} > \spr{\cov(\cC)}$}{
+%         $\cC \leftarrow \cC_i$\;
+%     }
+% }
+% \Return $\cC$\;
+% \end{algorithm2e}
+
+% \begin{theorem}
+% The above rounding scheme yields a $\br{1-1/e-\epsilon}$-approximation algorithm for $\ProblemBRDSC$ with high probability.
+% \end{theorem}
+% \begin{proof}
+%     Fix some element $u\in \cU$ and some time slot $t\in [B]$. Let $S_t$ be the set chosen for time slot $t$ in the rounding step. We have that $\Pr[u\notin S_t]=1-\sum_{u\in S}x_{S,t}$. Since the choices for different time slots are independent, we have that:
+%     \begin{align*}
+%     \Pr[u\notin\cov\br{\cC}] = \prod_{t=1}^{B} \Pr[u\notin S_t] \leq \e{-\sum_{t=1}^{B} \sum_{u\in S} x_{S,t}} \leq e^{-y_u}
+% \end{align*}
+% Summing up over all $u\in \cU$ we get that:
+% \begin{align*}
+%     \mathbb{E}[\spr{\cov\br{\cC}}]= \sum_{u\in \cU}\Pr[u\in\cov\br{\cC}]\geq \sum_{u\in \cU}\br{1-e^{-y_u}} \geq \br{1-\frac{1}{e}}\cdot\sum_{u\in \cU} y_u \geq \br{1-\frac{1}{e}}\cdot\OPT
+% \end{align*}
+
+% By applying the Chernoff bound we have the following:
+% \begin{align*}
+%     \Pr[\spr{\cov\br{\cC}} < \br{1-1/e-\epsilon}\cdot\mathbb{E}[\spr{\cov\br{\cC}}]]
+%     & \leq \e{-\frac{\epsilon^2}{2}\cdot\mathbb{E}[\spr{\cov\br{\cC}}]} \\
+%     & \leq \e{-\frac{\epsilon^2}{2}\cdot\br{1-\frac{1}{e}}\cdot\OPT} \\
+%     & \leq \e{-\frac{\epsilon^2}{2}\cdot\br{1-\frac{1}{e}}}
+% \end{align*}
+
+% Since we can assume that $OPT\geq 1$, otherwise the problem is trivial. By repeating the rounding step $\cl{\frac{2-2/e}{\epsilon^2}\cdot\ln n}$ times, we have that the probability that we do not obtain a $\br{1-1/e-\epsilon}$-approximation solution is at most:
+% \begin{align*}
+%     \e{-\frac{\epsilon^2}{2}\cdot\br{1-\frac{1}{e}}\cdot\cl{\frac{2-2/e}{\epsilon^2}\cdot\ln n}} \leq \e{-\ln n}= \frac{1}{n}.
+% \end{align*}
+% The claim follows.
+% \end{proof}
+
+
+\bibliography{lipics-v2021-sample-article}
+
+\end{document}

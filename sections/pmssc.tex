@@ -1,0 +1,56 @@
+\section{General scheme of approximating $\ProblemPMSSC$}
+\label{sec:pmssc-scheme}
+
+In this section we present a $4/\alpha$-approximation greedy algorithm for $\ProblemPMSSC$ using an $\alpha$-approximation algorithm for \textsc{Parallel Densest Subfamily} problem which is defined as follows: Given a universe $\cU$, a family of covering subsets $\cS$, a cost function $c\times [m]\colon \cS\to \mathbb{N}$ and $m$ uniform parallel machines, find an assignment of subsets to machines $\brc{\cF\br{i}}_{i=1}^m$ minimizing $\Delta\br{\cF, \cU}$. Assume we have an $\alpha$-approximation algorithm for \textsc{Parallel Densest Subfamily}. The algorithm is as follows:
+
+\input{algorithms/alg_pmssc_scheme.tex}
+
+    \input{figures/histograms.tex}
+
+\begin{theorem}\label{theorem:PMSSC_approx}
+    The above algorithm is a $4/\alpha$-approximation algorithm for $\ProblemPMSSC$.
+\end{theorem}
+\begin{proof}
+     
+    Let $\sigma$ be an optimal schedule. We will show that the schedule $\pi$ returned by the above algorithm is a $4/\alpha$-approximation solution. We use adapted version of the histogram schrinkage argument used in various works on min-sum set cover \cite{ApproximatingMinSumSetCover,AGeneralFrameworkForApproximatingMinSumOrderingProblems,Precedence-ConstrainedMinSumSetCover}.
+
+    Let $\cF_j$ be the assignment obtained in the $j$-th iteration of the while loop. Let $\ell_j=\sum_{p=1}^{j}\spr{\cF_j}$. At last let $R_j$ be the set of uncovered elements at the beginning of the $j$-th iteration and $X_j$ be the set of elements covered for the first time in the $j$-th iteration. This results in the following upper bound on the cost of the schedule $\pi$: $\sum_{j}\spr{R_j}\cdot\spr{\cF_j}$, since in the worst case $\cF_j$ contributes the cost of $\spr{\cF_j}$ to covering time of all elements in $R_j$.
+
+    Order the element of $\cU$ by the time they were covered by $\pi$. For each $u$ we plot o rectangle of width $1$ and height $\ell_j$, where $j$ is the index of the first $\cF_j$ which covered $u$. Clearly, the area under this histogram is equal to $\sum_{j}\spr{R_j}\cdot\spr{\cF_j}$, which is an upper bound on the cost of $\pi$. Moreover, by summing up over the values of the function, not over the elements (Lebesgue integral style), the area under the histogram can be partitioned into rectangles of width $\spr{R_j}$ and height $\spr{\cF_j}$, which is equal to $\sum_{j}\spr{R_j}\cdot\spr{\cF_j}$. For a visual depiction see Figure~\ref{fig:histogram-shrinkage}. 
+    
+    
+    Now, take any such strip and define $h_j=\frac{\spr{\cF_j}\cdot\spr{R_j}}{2/\alpha\cdot \spr{X_j}}$. We map this strip onto a column of height $h_j$ and width $\spr{X_j}/2$ positioned between $\spr{R_j}$ and $\spr{R_{j+1}}/2$ elements from the right-hand end of the histogram of some optimal solution $\sigma$. It is easy to see that the area under this new plot is $4/\alpha$ times smaller then the plot of $\pi$. By $\pi[\dots j]$ we denote the sets scheduled in $\pi$ up to the end of the $j$-th iteration of the while loop. For any $t\in \mathbb{N}$, define $\sigma[\dots t]$ as the sets scheduled in $\sigma$ up to the time $t$.
+\begin{lemma}
+    For every $j$ such that $R_j$ is not empty, we have that $\spr{\cov\br{\sigma[\dots \fl{h_j}], R_j}} \leq \spr{R_j}/2$.
+\end{lemma}
+\begin{proof}
+    Assume that there is at least one set in $\sigma[\dots \fl{h_j}]$ not in $\pi[\dots j-1]$. Otherwise, the claim is trivial since $\spr{\cov\br{\sigma[\dots \fl{h_j}], R_j}}=0$. On the $j$-th iteration of the while loop, we run an $\alpha$-approximation algorithm for \textsc{Parallel Densest Subfamily} on uniform machines with input $R_j$ and $\cF\setminus\pi[\dots j-1]$. Since $\sigma[\dots \fl{h_j}]\setminus \pi[\dots j-1]$ is a feasible solution for this instance, we have that:
+\begin{align*}
+    \frac{\spr{\cov\br{\sigma[\dots \fl{h_j}]\setminus \pi[\dots j-1], R_j}}}{\spr{\sigma[\dots \fl{h_j}]\setminus \pi[\dots j-1]
+    }}\leq \frac{1}{\alpha} \cdot \frac{\spr{X_i}}{\spr{\cF_i}}
+\end{align*}
+Since none of the items in $R_j$ are covered by $\pi[\dots j-1]$ and $\spr{\sigma[\dots \fl{h_j}]\setminus \pi[\dots j-1]}\leq h_j$, we have that $\spr{\cov\br{\sigma[\dots \fl{h_j}], R_j}} = \spr{\cov\br{\sigma[\dots \fl{h_j}]\setminus \pi[\dots j-1], R_j}}\leq \frac{1}{\alpha}\cdot \frac{\spr{X_i}}{\spr{\cF_i}}\cdot h_j = \spr{R_j}/2$. The claim follows.
+\end{proof}
+
+The above lemma shows that after $\fl{h_j}$ time in the optimal solution $\sigma$, at most $\spr{R_j}/2$ elements from $R_j$ are covered. Therefore the plot of $\sigma$ has to have a height of at least $\fl{h_j}+1\geq h_j$ at the point $\spr{R_j}/2$. The top-left corner of the column corresponding to $h_j$ is at the point $\br{\spr{R_j}/2, h_j}$, which is below the plot of $\sigma$. Therefore, since the plot of $\sigma$ is non-decreasing, the entire column corresponding to $h_j$ is below the plot of $\sigma$. The claim follows.
+\end{proof}
+
+By have the following proposition:
+\begin{proposition}\label{prop:pds-approx}
+    There exist the following approximation algorithms for \textsc{Parallel Densest Subfamily}:
+    \begin{itemize}
+        \item An $\frac{e-1}{2e+\epsilon\cdot \br{e-1}}$-approximation algorithm for uniform machines.
+        \item An $\Omega\br{\log\log m/\log\log\log m}$-approximation algorithm for related machines.
+        \item An $\Omega\br{\log \log \log m/\log\log m}$-approximation algorithm for unrelated machines.
+    \end{itemize}
+\end{proposition}
+
+The proof and the algorithms are provided in Section~\ref{sec:pds}. By combining Theorem~\ref{theorem:PMSSC_approx} with the above proposition, we obtain the following corollary
+\begin{corollary}
+    There exist the following approximation algorithms for $\ProblemPMSSC$:
+    \begin{itemize} 
+    \item $\frac{8e}{e-1}+\epsilon< 12.66$-approximation algorithm for $\ProblemPMSSC$ on uniform machines.
+    \item $O\br{\log\log m/\log\log\log m}$-approximation algorithm for $\ProblemPMSSC$ on related machines.
+    \item $O\br{\log m/\log\log m}$-approximation algorithm for $\ProblemPMSSC$ on unrelated machines.
+    \end{itemize}
+\end{corollary}

@@ -1,0 +1,17 @@
+\begin{algorithm}[H]
+\caption{Parallel Densest Subfamily on Uniform Machines}
+\label{alg:pds_uniform}
+
+\LinesNumbered
+
+Guess a budget $B$ by testing consecutive powers of $1+\delta$, where $\delta = \frac{\epsilon\cdot 2e}{e-1}$\;
+
+Temporarily remove all sets $S$ with $c\br{S}>B$\;
+
+Run the $\frac{e}{e-1}$-approximation algorithm for \textsc{Maximum Coverage} by \cite{TheBudgetedMaximumCoverageProblem} with budget $m\cdot B$ to obtain a family of sets $\cC$\;
+
+Assign the sets in $\cC$ to machines in a round-robin manner. Let $\cF\br{i}$ be the family of sets assigned to machine $i$\;
+
+\Return the assignment $\brc{\cF\br{i}}_{i=1}^m$ with the maximum density among all guesses of $B$\;
+
+\end{algorithm}

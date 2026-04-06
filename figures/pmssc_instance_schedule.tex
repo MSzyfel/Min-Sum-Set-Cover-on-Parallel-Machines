@@ -1,0 +1,93 @@
+\begin{figure}[t]
+\centering
+% set colors used consistently in the graph and in the schedule
+\colorlet{sone}{blue!31}
+\colorlet{stwo}{cyan!34}
+\colorlet{sthree}{teal!36}
+\colorlet{sfour}{violet!30}
+\colorlet{sfive}{orange!42}
+\colorlet{ssix}{red!34}
+\colorlet{sseven}{green!38}
+\colorlet{seight}{yellow!46}
+\colorlet{snine}{magenta!30}
+\colorlet{sten}{brown!38}
+
+\begin{tikzpicture}[
+    x=0.58cm,
+    y=0.52cm,
+    setnode/.style={draw, rounded corners=2pt, minimum width=1.1cm, minimum height=0.62cm, font=\scriptsize, inner sep=1.1pt},
+    unode/.style={circle, draw, fill=green!8, minimum size=0.41cm, inner sep=0pt, font=\tiny}
+]
+    % sets (top side): 10 narrower rectangles
+    \node[setnode, fill=sone]   (s1)  at (1.6,8.0) {$S_1(1)$};
+    \node[setnode, fill=stwo]   (s2)  at (3.8,8.0) {$S_2(2)$};
+    \node[setnode, fill=sthree] (s3)  at (6.0,8.0) {$S_3(3)$};
+    \node[setnode, fill=sfour]  (s4)  at (8.2,8.0) {$S_4(2)$};
+    \node[setnode, fill=sfive]  (s5)  at (10.4,8.0) {$S_5(4)$};
+    \node[setnode, fill=ssix]   (s6)  at (12.6,8.0) {$S_6(5)$};
+    \node[setnode, fill=sseven] (s7)  at (14.8,8.0) {$S_7(1)$};
+    \node[setnode, fill=seight] (s8)  at (17.0,8.0) {$S_8(3)$};
+    \node[setnode, fill=snine]  (s9)  at (19.2,8.0) {$S_9(2)$};
+    \node[setnode, fill=sten]   (s10) at (21.4,8.0) {$S_{10}(4)$};
+
+    % universe elements (bottom side)
+    \foreach \i in {1,...,20} {
+        \node[unode] (u\i) at (\i+1.25,2) {$u_{\i}$};
+    }
+
+    % incidence edges; each set has its own color and varied cardinality
+    \foreach \u in {1,2}              {\draw[sone!85!black, line width=0.7pt]   (s1) -- (u\u);}       % 2
+    \foreach \u in {3,5,7}            {\draw[stwo!85!black, line width=0.7pt]   (s2) -- (u\u);}       % 3
+    \foreach \u in {6,8,10}           {\draw[sthree!85!black, line width=0.7pt] (s3) -- (u\u);}       % 3
+    \foreach \u in {4,9,11,13}        {\draw[sfour!85!black, line width=0.7pt]  (s4) -- (u\u);}       % 4
+    \foreach \u in {5,12,15,16}       {\draw[sfive!85!black, line width=0.7pt]  (s5) -- (u\u);}       % 4
+    \foreach \u in {8,10,14,18,20}    {\draw[ssix!85!black, line width=0.7pt]   (s6) -- (u\u);}       % 5
+    \foreach \u in {11,17}            {\draw[sseven!85!black, line width=0.7pt] (s7) -- (u\u);}       % 2
+    \foreach \u in {7,16,19}          {\draw[seight!85!black, line width=0.7pt] (s8) -- (u\u);}       % 3
+    \foreach \u in {14,20}            {\draw[snine!85!black, line width=0.7pt]  (s9) -- (u\u);}       % 2
+    \foreach \u in {9,12,18,19}       {\draw[sten!85!black, line width=0.7pt]   (s10) -- (u\u);}      % 4
+
+    \node[font=\small, anchor=west] at (0.5,9.1) {Example uniform machine PMSSC instance: sets with costs at the top, universe at the bottom.};
+\end{tikzpicture}
+
+\vspace{0.35cm}
+
+\begin{tikzpicture}[
+    x=1.1cm,
+    y=0.95cm,
+    lane/.style={line width=0.45pt},
+    task/.style={draw, rounded corners=1pt, minimum height=0.58cm, font=\scriptsize, align=center},
+    mlabel/.style={font=\small, anchor=east}
+]
+    % axis
+    \draw[->, line width=0.5pt] (0,0.6) -- (10.2,0.6) node[anchor=west, font=\small] {time};
+    \foreach \t in {0,...,10} {
+        \draw[line width=0.25pt] (\t,0.53) -- (\t,0.67);
+        \node[font=\tiny, anchor=north] at (\t,0.5) {\t};
+    }
+
+    % machine lanes
+    \node[mlabel] at (-0.2,-0.2) {$M_1$};
+    \node[mlabel] at (-0.2,-1.3) {$M_2$};
+    \node[mlabel] at (-0.2,-2.4) {$M_3$};
+    \draw[lane, gray!55] (0,-0.2) -- (10,-0.2);
+    \draw[lane, gray!55] (0,-1.3) -- (10,-1.3);
+    \draw[lane, gray!55] (0,-2.4) -- (10,-2.4);
+
+    % schedule uses only subset of all sets (not every set is scheduled)
+    \draw[task, fill=sone]   (0,-0.5) rectangle (1,0.1) node[pos=.5] {$S_1$};
+    \draw[task, fill=stwo]   (1,-0.5) rectangle (3,0.1) node[pos=.5] {$S_2$};
+    \draw[task, fill=sfive]  (3,-0.5) rectangle (7,0.1) node[pos=.5] {$S_5$};
+
+    \draw[task, fill=sfour]  (0,-1.6) rectangle (2,-1.0) node[pos=.5] {$S_4$};
+    \draw[task, fill=ssix]   (2,-1.6) rectangle (7,-1.0) node[pos=.5] {$S_6$};
+    \draw[task, fill=sseven] (7,-1.6) rectangle (8,-1.0) node[pos=.5] {$S_7$};
+
+    \draw[task, fill=sthree] (0,-2.7) rectangle (3,-2.1) node[pos=.5] {$S_3$};
+    \draw[task, fill=seight] (3,-2.7) rectangle (6,-2.1) node[pos=.5] {$S_8$};
+
+    \node[font=\small, anchor=west] at (0,-3.35) {Example schedule on 3 machines of cost $83$, note that $S_9$ and $S_{10}$ are not scheduled.};
+\end{tikzpicture}
+\caption{An example instance and a feasible schedule for \textsc{Parallel Min-Sum Set Cover}.}
+\label{fig:pmssc-instance-and-schedule}
+\end{figure}

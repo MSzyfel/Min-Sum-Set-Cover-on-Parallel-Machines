@@ -1,0 +1,33 @@
+\section{Precedence constraints}\label{sec:precedence}
+
+Throughout this section we consider the case of unit cost sets, and we assume that the precedence constraints between the sets are given by a directed acyclic graph $G$ on the vertex set $\cS$. By $\cP\br{S}$ denote the closure of $S\in\cS$ in $G$, i.~e. all of its predecessors (and itself). In this section, we also assume that any assignment of sets to the machines has some ordering. We say that an assignment of sets to machines $\brc{\cF\br{i}}_{i=1}^m$ is \emph{precedence-closed} if for every $S\in \cF\br{i}$, we have that all predecessors of $S$ (excluding itself) are scheduled before $S$. The density of a precedence-closed assignment $\brc{\cF\br{i}}_{i=1}^m$ is defined as $\Delta\br{\cF, \cU} = \frac{\spr{\cov\br{\cF, \cU}}}{\spr{\cF}}$. We call the problem of finding a precedence-closed assignment of sets to machines with maximum density the \textsc{Precedence-Constrained Parallel Densest Subfamily} problem.
+To find such an assignment we adopt the algorithm of \cite{Precedence-ConstrainedMinSumSetCover} to find a precedence-closed assignment of sets to machines with good density.
+
+\input{algorithms/alg_precedence.tex}
+
+\begin{theorem}
+The algorithm above returns a precedence-closed assignment $\brc{\cF\br{i}}_{i=1}^m$ such that $\Delta\br{\cF, \cU} \geq \frac{1}{k^{2/3}}\cdot \Delta\br{\cF^*, \cU}$, where $\brc{\cF^*\br{i}}_{i=1}^m$ is an optimal precedence-closed assignment of sets to machines.
+\end{theorem}
+\begin{proof}
+    Let $\delta$ denote the maximum density achieved by some $\cF_S$ for $S\in \cS$. Consider any optimal solution $\cF^*$ consisting of sets $S_1, S_2, \ldots, S_p$. For each $S_i$, we have that $\Delta\br{\cF_{S_i}, \cU} \leq \delta$. Let $h_i=\spr{\cF_{S_i}}$. Since we assign the sets in $\cP\br{S_i}$ to machines in a greedy manner which results in shortest possible schedule we know that for every $i\in [p]$ we have that $h_i \leq \spr{\cF^*}$. Therefore, we have that $
+        \spr{\cov\br{\cF^*}} \leq \sum_{i=1}^{p}\spr{\cov\br{\cP\br{S_i}}}\leq \delta\cdot \sum_{i=1}^{p} h_i \leq \delta\cdot p\cdot \spr{\cF^*}$
+    Hence, we get $
+        {\Delta\br{\cF_S}}/{\Delta\br{\cF^*}} = \frac{\delta\cdot \spr{\cF^*}}{\spr{\cov\br{\cF^*}}}\geq \frac{\delta\cdot \spr{\cF^*}}{\delta\cdot p\cdot \spr{\cF^*}} = {1}/{p}$.
+
+    Now, we observe the following: Firstly, trivially we know that $\Delta\br{\cF^*}\leq m\cdot \spr{\cU}/p$. This is because the optimal solution can never cover more then the entire universe  and the length of any schedule of $p$ sets on $m$ machines is of length at least $p/m$. Moreover, we know that $\Delta\br{\cF_d}\geq \spr{\cU}/k$, since $\cS$ covers untire universe and $k$ units of time suffice to schedule all $k$ sets. Therefore, we have that $
+        {\Delta\br{\cF_d}}/{\Delta\br{\cF^*}}\geq \frac{p}{m\cdot k}$.
+    
+    Denote by $\cU_h$ the set of elements covered by $\cF_h$. Let $h^*$ be the depth of the deepest set in $\cF^*$. We have that $\Delta\br{\cF^*}\leq \spr{\cU_{h^*}}/h^*$, since $\cov\br{\cF^*}\subseteq \cU_{h^*}$ and $\spr{\cF^*}\geq h^*$. Additionally, we know that all of the sets in $\cF_{h^*}$ can be assigned to machines in a schedule of length at most $h^*\cdot k/m$. To see this, observe that going layer by layer of the precedence DAG, we can schedule sets of each layer using at most $k/m$ time slots of each of $m$ machines. Therefore, we have that $\Delta\br{\cF_{h^*}}\geq \frac{m\cdot \spr{\cU_{h^*}}}{h^*\cdot k}$, implying that $
+        {\Delta\br{\cF_{h^*}}}/{\Delta\br{\cF^*}}\geq {m}/{k}$.
+
+    We have that the approximation ratio achieved by our algorithm is bounded by:
+    \begin{align*}
+        \max\brc{\frac{\Delta\br{\cF_S}}{\Delta\br{\cF^*}}, \frac{\Delta\br{\cF_{h^*}}}{\Delta\br{\cF^*}}, \frac{\Delta\br{\cF_d}}{\Delta\br{\cF^*}}} \geq \max\brc{\frac{1}{p}, \frac{p}{m\cdot k}, \frac{m}{k}}\geq \br{\frac{1}{p}\cdot\frac{p}{m\cdot k}\cdot\frac{m}{k}}^{1/3}=\frac{1}{k^{2/3}}
+    \end{align*}
+    where the second inequality is by the AM-GM inequality. The claim follows.
+\end{proof}
+
+By applying the greedy algorithm for $\ProblemPMSSC$ using the above algorithm for finding a precedence-closed assignment with good density, we get the following result:
+\begin{corollary}    
+    There exists an $O\br{k^{2/3}}$-approximation algorithm for $\ProblemPMSSC$ with unit cost sets subject to precedence constraints.
+\end{corollary}

@@ -1,0 +1,12 @@
+\begin{algorithm}[H]
+\caption{Parallel Densest Subfamily on Unrelated Machines}
+\label{alg:pds_unrelated}
+
+\LinesNumbered
+
+Guess a budget $B$ by testing consecutive powers of $2$\;
+
+Run the approximation algorithm for $\ProblemPMC$ with $B_j=B$ for every machine $j\in[m]$ to obtain a family of sets $\cF$\;
+
+\Return the assignment $\brc{\cF\br{i}}_{i=1}^m$ with the maximum density among all guesses of $B$\;
+\end{algorithm}

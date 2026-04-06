@@ -1,0 +1,24 @@
+\section{Preliminaries}
+\label{sec:preliminaries}
+The input of \textsc{Parallel Min-Sum Set Cover} ($\ProblemPMSSC$) is as follows: We are given a universe $\cU$ of $n$ elements, a collection $\cS$ of $k$ subsets of $\cU$, and a cost function $c\colon \cS\times [m]\to \mathbb{N}$, where $[m]=\{1, 2, \dots, m\}$. The goal is to find a schedule $\sigma$ of sets from $\cS$ on $m$ machines such that the cost of the schedule is minimized. A \emph{schedule} $\sigma$ is a collection of $m$ sequences of sets from $\cS$, each assigned to at most one of the machines. Let $S\in \cS$ be some set scheduled in $\sigma$ on machine $j_S\in [m]$. Denote by $\sigma_{\preceq S}$ the prefix of the schedule $\sigma$ on machine $j_S$ that ends with $S$. The \emph{finish time} of $S$ is defined as $\ft\br{S}=\sum_{S'\in \sigma_{\preceq S}} c\br{S', j}$. For an element $u\in \cU$, let $S_u\ni u$ be the set in $\sigma$ minimizing $\ft\br{S}$. Define \emph{covering time} as $\ct\br{u} = \ft\br{S_u}$. The \emph{cost} of a schedule $\COST\br{\sigma}=\sum_{u\in \cU} \ct\br{u}$ is the sum of covering times of all elements in $\cU$. 
+We distinguish three cases of $\ProblemPMSSC$ according to the cost function $c$:
+\begin{enumerate}
+    \item \textbf{Uniform machines:} For every set $S\in\cS$, and $j\in[m]$, $c\br{S, j}=c\br{S}$.
+    \item \textbf{Related machines:} For every set $S\in\cS$, and $j\in[m]$, $c\br{S, j}=c\br{S}/s\br{j}$. The value $s\br{j}$ is called the \emph{speed} of the machine and $f\br{j}=1/s\br{j}$ is called the \emph{effectiveness} of the machine.
+    \item \textbf{Unrelated machines:} No additional conditions imposed on the cost function.
+\end{enumerate}
+
+Denote $C=\sum_{i=1}^{m}\sum_{S\in \cS}c\br{S, i}$. Let $\cC\subseteq \cS$ and let $\cU'\subseteq \cU$. The \emph{coverage} of $\cC$ in $\cU'$ is defined as $\cov\br{\cC, \cU'}=\bigcup_{S\in \cC} S\cap \cU'$. If $\cU'=\cU$, we simply write $\cov\br{\cC}$. For a sequence of sets $\pi=\angl{S_1, S_2, \dots, S_\ell}$ the coverage is defined by $\cov\br{\pi, \cU'}=\bigcup_{j=1}^{\ell} S_j \cap \cU'$. Analogously, let $\sigma$ be collection of $m$ sequences of sets $\pi_i$, for $i\in [m]$. Then, the coverage of $\sigma$ is defined as $\cov\br{\sigma, \cU'}=\bigcup_{i=1}^{m} \cov\br{\pi_i, \cU'}$. We say that $\sigma$ is a \emph{feasible solution} if $\cov\br{\sigma}=\cU$. Given an assignment of sets to machines $\brc{\cF\br{i}}_{i=1}^m$, denote by $\spr{\cF}=\max_{i\in [m]}\brc{\sum_{S\in \cF\br{i}} c\br{S, i}}$ the cost of the most expensive machine in $\cF$. The density of this assignment is defined as $\Delta\br{\cF, \cU} = \frac{\spr{\cov\br{\cF, \cU}}}{\spr{\cF}}$. 
+
+% By $\log^* n$ we denote the iterated logarithm of $n$, which is defined as follows: $\log^* n=0$ if $n\leq 1$, and $\log^* n=1+\log^*\br{\log n}$ otherwise. Note that this function grows very slowly, even when its exponentiated, i.~e., $2^{O\br{\log^* n}}= o\br{\log\log\dots\log n}$, for any fixed constant of logarithms.
+
+We will also make use of the following probability inequality called Chernoff bound.
+\begin{theorem}[Chernoff bound]
+    Let $X_1, X_2, \dots, X_n$ be independent random variables taking values in $[0,1]$, let $w_1, w_2, \dots, w_n$ be non-negative weights, such that for every $i\in [n]$ we have that $w_i\in [0,1]$. Let $X=\sum_{i=1}^{n} w_i\cdot X_i$ and let $\mu = \E{X}$. Then for every $\delta > 0$ we have that:
+    \[
+        \Pr\br{X \geq (1+\delta)\cdot \mu} \leq \br{\frac{e^\delta}{(1+\delta)^{1+\delta}}}^\mu
+        \qquad
+        \Pr\br{X \leq (1-\delta)\cdot \mu} \leq \br{\frac{e^{-\delta}}{(1-\delta)^{1-\delta}}}^\mu.
+    \]
+\end{theorem}
+

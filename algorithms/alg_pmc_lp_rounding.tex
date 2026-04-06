@@ -1,0 +1,39 @@
+\begin{algorithm}[H]
+\caption{LP-based Rounding Algorithm for $\ProblemPMC$}
+\label{alg:pmc_lp_rounding}
+
+\LinesNumbered
+\DontPrintSemicolon
+
+Solve the LP relaxation of the ILP formulation of $\ProblemPMC$ and obtain values $x_{S,j}\in [0,1]$ and $y_u\in [0,1]$\;
+
+Set $\cZ=\emptyset$\;
+
+\For{$r\in \left[\cl{\frac{2-2/e}{\epsilon^2}\cdot\ln n}\right]$}{
+
+Set $\cC_r=\emptyset$\;
+
+\For{$j\in [m], S\in \cS$}{
+
+Select set $S$ for machine $j$ independently with probability $x_{S,j}$ and add it to $\cC_r$\;
+
+}
+
+
+\For{$S\in \cS$}{
+
+\If{$S$ was selected for more than one machine}{
+
+Keep exactly one occurrence of $S$ and remove the others\;
+
+}
+
+}
+
+Add $\cC_r$ to $\cZ$\;
+
+}
+
+\Return $\argmax_{\cC\in\cZ}\spr{\cov\br{\cC, \cU}}$\;
+
+\end{algorithm}

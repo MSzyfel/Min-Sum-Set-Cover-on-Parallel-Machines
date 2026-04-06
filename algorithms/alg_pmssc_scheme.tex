@@ -1,0 +1,27 @@
+\begin{algorithm}[H]
+\caption{General Scheme for Approximating Parallel Min-Sum Set Cover}
+\label{alg:pmssc_scheme}
+
+\LinesNumbered
+
+Let $\pi$ be an empty schedule\;
+
+Let $R\gets \cU$ and $S\gets \cS$\;
+
+\While{$R\neq \emptyset$}{
+
+Run the $\alpha$-approximation algorithm for $\ProblemPDS$ with input $R$ and $S$ to obtain an assignment of sets to machines $\brc{\cF\br{i}}_{i=1}^m$\;
+
+\For{$i\in [m]$}{
+
+append the sets in $\cF\br{i}$ to the end of the schedule $\pi$\;
+
+}
+
+Update $R\gets R\setminus \cov\br{\cF, R}$ and $S\gets S\setminus \cF$\;
+
+}
+
+\Return the schedule $\pi$\;
+
+\end{algorithm}

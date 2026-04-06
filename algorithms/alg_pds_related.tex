@@ -1,0 +1,37 @@
+\begin{algorithm}[H]
+\caption{Parallel Densest Subfamily on Related Machines}
+\label{alg:pds_related}
+
+\LinesNumbered
+
+Normalize the effectiveness of all of the machines, so that the fastest machine $j'\in[m]$ has effectiveness $f\br{j'}=1$\;
+
+Remove all of the slow machines with effectiveness at most $1/m$\;
+
+Round the effectiveness of each machine down to the nearest power of $2$\;
+
+Group the machines into $t=\cl{\log m}$ groups $G_1, \dots, G_{t}$ by their effectiveness\;
+
+Create an auxiliary instance with a new set of $t$ machines, such that for each machine $p\in [t]$, $c\br{S, p} = 2^{p-1}\cdot c\br{S}$\;
+
+Guess a budget $B$ by testing consecutive powers of $2$\;
+
+\For{$p\in [t]$}{
+
+$B_p\gets\spr{G_p}\cdot B$\;
+
+}
+
+\If{for some set $S\in \cS$ and some machine $p\in [t]$ we have that $c\br{S, p} > B$}{
+
+$c\br{S, p} \gets \infty$\;
+
+}
+
+Run the $\br{\alpha, \beta}$-approximation algorithm for $\ProblemPMC$ on this new instance to obtain an assignment of sets to machines $\brc{\cF\br{p}}_{p=1}^t$\;
+
+Assign the sets in $k$-th machine of $\cC$ to machines in the $G_k$ in a round-robin manner. Let $\cF\br{i}$ be the family of sets assigned to machine $i$\;
+
+\Return the assignment $\brc{\cF\br{i}}_{i=1}^m$ with the maximum density among all guesses of $B$\;
+
+\end{algorithm}

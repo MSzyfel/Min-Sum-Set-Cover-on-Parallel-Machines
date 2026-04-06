@@ -1,0 +1,24 @@
+
+\begin{algorithm}[H]
+\caption{Finding a precedence-closed assignment with good density}
+\label{alg:pds_uniform}
+
+\LinesNumbered
+
+$\cF\gets \brc{\emptyset}_{i=1}^m$
+
+\For{$h\in [d]$}
+{
+    Obtain assignment $\brc{\cF_h\br{i}}_{i=1}^m$ by topologically sorting the sets up to depth $h$ in $G$ and assigning them to machines in a greedy manner
+
+    \If{$\Delta\br{\cF_h, \cU} > \Delta\br{\cF, \cU}$}{$\cF \gets \cF_h$}
+}
+\For{$S\in \cS$}
+{
+    Obtain assignment $\brc{\cF_S\br{i}}_{i=1}^m$ by topologically sorting the sets in $\cP\br{S}$ and assigning them to machines in a greedy manner
+
+    \If{$\Delta\br{\cF_S, \cU} > \Delta\br{\cF, \cU}$}{$\cF \gets \cF_S$}
+}
+\Return $\cF$
+
+\end{algorithm}

@@ -1,0 +1,63 @@
+\section{Parallel Densest Subfamily}
+\label{sec:pds}
+We prove Proposition~\ref{prop:pds-approx} in three sections:
+\subsection{Uniform machines}
+For uniform machines, given $\epsilon>0$, $\ProblemPDS$ has the following approximation algorithm:
+
+\input{algorithms/alg_pds_uniform.tex}
+
+Note that the number of guesses for $B$ is $O\br{\log_{1+\delta} C}=O\br{\log_{1+\epsilon} C}$ which is polynomial in the input size. 
+\begin{theorem}
+    The above algorithm is a $\frac{e-1}{2e+\epsilon\cdot \br{e-1}}$-approximation algorithm for \textsc{Parallel Densest Subfamily} on uniform machines.
+\end{theorem}
+\begin{proof}
+    Let $\brc{\cF^*\br{i}}_{i=1}^m$ be an optimal assignment of sets to machines. Let $B^*=\max_{i\in [m]} c\br{\cF^*\br{i}}$ be the cost of the most expensive machine in the optimal solution. We have that $\Delta\br{\cF^*, \cU} = \frac{\spr{\cov\br{\cF^*, \cU}}}{B^*}$. By guessing $B^*\leq B\leq\br{1+\delta}\cdot B^*$, we have that all sets in the optimal solution are still present after step 2. Since we run an $\alpha$-approximation algorithm for \textsc{Maximum Coverage} with budget $m\cdot B$, we have that $\spr{\cov\br{\cC, \cU}}\geq \frac{1}{\alpha}\cdot\br{\spr{\cov\br{\cF^*, \cU}}}$. Since we assign the sets in $\cC$ to machines in a round-robin manner and the cost of each set is at most $B$, we have that for every machine $i\in [m]$ we have that $c\br{\cF\br{i}}\leq 2B\leq 2\br{1+\delta}B^*$. Therefore, we have that $\Delta\br{\brc{\cF\br{i}}_{i=1}^m, \cU} \geq \frac{\spr{\cov\br{\cC, \cU}}}{2B}\geq \frac{1}{2\br{1+\delta}\alpha}\cdot\frac{\spr{\cov\br{\cF^*, \cU}}}{B^*} = \frac{1}{2\br{1+\delta}\alpha}\cdot\Delta\br{\cF^*, \cU}$. By substituting $\alpha=\frac{e}{e-1}$ and $\delta = \frac{2e\cdot \epsilon}{e-1}$, the claim follows.
+\end{proof}
+
+\subsection{Related machines}
+Now, we show how to obtain an almost constant approximation ratio of related machines. To do so, we firstly show that we can discard all of the slowest machines without a significant decrease in the density.
+\begin{lemma}\label{lemma:discard_slow_machines}
+    Normalize the effectiveness of all of the machines, so that the fastest machine $j'\in[m]$ has effectiveness $f\br{j'}=1$. Let $\cF$ be any assignment for an instance of related machines. Then, there exists an assignment $\cF'$, such that all of the machines $j\in [m]$, such that $f_j\leq 1/m$ have no sets assigned and $\Delta\br{\cF'}\geq 1/2\cdot \Delta\br{\cF}$
+\end{lemma}
+\begin{proof}
+    Let $j'$ be the fastest machine. Let $B$ be the cost of the most expensive machine in $\cF$. We call a machine $j\in[m]$, such that $f_j\leq 1/m$, a \emph{slow} machine. We do the folowing: We move all of the sets from each slow machine to the fastest machine $j'$. Since for every moved set $S$, we have that $c\br{S, j'}\leq c\br{S, j}/m$ and there are at most $m$ slow machines we know that summaric cost of the sets moved to $j'$ is at most $B$. Therefore, the cost of the most expensive machine in $\cF'$ is at most $2B$ and the coverage of $\cF'$ is the same as the coverage of $\cF$. The claim follows.
+\end{proof}
+
+We will also assume that each effectiveness is a power of $2$. To do so, we round the effectiveness of each machine in the following way: for each $j\in [m]$, $f'\br{j} = \fl{f\br{j}}_2$, where $\fl{a}_b$ denotes rounding $a$ down to the nearest multiple of $b$.
+\begin{lemma}\label{lemma:round_speeds}
+    Let $\cF^*$ be the optimal schedule for the rounded instance. Then $c\br{\cF^*}\leq 2\cdot\OPT$.
+\end{lemma}
+\begin{proof}
+    This comes from the fact that rounding down the effectiveness of a given machine $j\in [m]$ to the nearest multiple of $2$ increases the cost of assigning a set $S$ to $j$ by a factor of at most $2$.
+\end{proof}
+
+
+For related and unrelated machines, we will use the $\br{\alpha, \beta}$-approximation algorithm for \textsc{Parallel Maximum Coverage} which is as follows: Given a universe $\cU$, a family of covering subsets $\cS$, a cost function $c\times [m]\colon \cS\to \mathbb{N}$ and a budget $B_j$ for every $j\in[m]$, find an assignment of subsets to machines $\brc{\cF\br{j}}_{j=1}^m$ such that for every machine $j\in [m]$ we have that $\sum_{S\in\cF\br{j}} c\br{S, j} \leq B_j$ and $\spr{\cov\br{\cF, \cU}}$ is maximized. An algorithm is a $\br{\alpha, \beta}$-approximation algorithm for $\ProblemPMC$ if it returns an assignment of subsets to machines $\brc{\cF\br{j}}_{j=1}^m$ such that for every machine $j\in [m]$ we have that $\sum_{S\in\cF\br{j}} c\br{S, j} \leq \beta\cdot B_j$ and $\spr{\cov\br{\cF, \cU}}\geq \alpha\cdot \OPT$, where $\OPT$ is the optimal value of the objective function. We use the following proposition:
+\begin{proposition}\label{prop:pmc-approx}
+    There exists a $\br{1-1/e-\epsilon, O\br{\log m/\log\log m}}$-approximation algorithm for $\ProblemPMC$.
+\end{proposition}
+The proof and the algorithm are presented in Section \ref{sec:pmc}. The algorithm for $\ProblemPDS$ on related machines is as follows:
+
+\input{algorithms/alg_pds_related.tex}
+
+Note that the number of guesses for $B$ is $O\br{\log C}$ which is polynomial in the input size. 
+\begin{lemma}
+The above algorithm is an $\Omega\br{\log\log m/\log\log \log m}$-approximation algorithm for \textsc{Parallel Densest Subfamily} on related machines.
+\end{lemma}
+\begin{proof}
+    Let $\brc{\cF^*\br{i}}_{i=1}^m$ be an optimal assignment of sets to machines for the auxiliary instance. Let $B^*=\max_{i\in [m]} c\br{\cF^*\br{i}}$ be the cost of the most expensive machine in this solution. We have that $\Delta\br{\cF^*, \cU}=\frac{\spr{\cov\br{\cF^*, \cU}}}{B^*}$. Fix $B$ such that $B^*\leq B\leq2\cdot B^*$. Note that since $B\geq B^*$, no set assigned in $\cF^*$ to a machine $j\in[m]$ has a cost of $\infty$ on $j$. Since we run an $\br{\alpha, \beta}$-approximation algorithm for $\ProblemPMC$ with budget $B$, we have that $\spr{\cov\br{\cC, \cU}}\geq \alpha\cdot\br{\spr{\cov\br{\cF^*, \cU}}}$ (note that the number of machines is $O\br{\log m}$). Due to the fact that we assign the sets in $\cC$ to machines in a round-robin manner and the cost of each set is at most $B$ for any $p\in [t]$, we have that for every machine $i\in [m]$, $c\br{\cF\br{i}}\leq \beta \cdot B_p/\spr{G_p}+B\leq \beta\cdot B+B\leq 2\beta\cdot B$. Therefore, we get $\Delta\br{\brc{\cF\br{i}}_{i=1}^m, \cU} \geq \frac{\spr{\cov\br{\cC, \cU}}}{2\beta B}\geq \frac{\alpha}{4\beta}\cdot\frac{\spr{\cov\br{\cF^*, \cU}}}{B^*} = \frac{\alpha}{4\beta}\cdot\Delta\br{\cF^*, \cU}$. Using the fact that there are $O\br{\log m}$ machines in the auxiliary instance, we have that $\beta/\alpha = O\br{\log \log m/\log\log \log m}$. 
+     Since by Lemmas \ref{lemma:discard_slow_machines} and \ref{lemma:round_speeds} the density of this solution is at most $4$ times lower then the optimum, the claim follows.
+\end{proof}
+
+% It might be reasonable to ask whether one can repeat the machine shrinkage procedure multiple times until obtaining an instance of \textsc{Maximum Coverage}. However, this idea breaks after the first iteration, since in this new instance we need to somehow encode the fact that too expensive sets cannot be assigned to some machines. There are multiple ways to do this. One way is assign $\infty$ cost to these sets on the machines they cannot be assigned to (which we have done). However, the resulting instance might not consist of related machines anymore, and further shrinkage might not be possible. Another idea would be to scale the speed of each machine so that there is a uniform budget for all machines. This however, breaks during the round robin assignment of sets to machines. During the second iteration of this, after recurrent rescaling of speeds of the machines (which no longer may be uniform among machines in one group) we no longer have a good upper bound on the cost of a set assigned to a machine, which is crucial for the round-robin assignment of sets to machines. 
+
+\subsection{Unrelated machines}
+ To obtain a good approximation algorithm for \textsc{Parallel Densest Subfamily} on unrelated machines we again use the $O\br{1-1/e-\epsilon, O\br{\log m/\log\log m}}$-approximation algorithm for $\ProblemPMC$:
+
+ \input{algorithms/alg_pds_unrelated.tex}
+\begin{theorem}
+    The above algorithm is an $\Omega\br{\log \log \log m/\log\log m}$-approximation algorithm for \textsc{Parallel Densest Subfamily} on unrelated machines.
+\end{theorem}
+\begin{proof}
+    Let $\cF^*$ be an optimal solution for \textsc{Parallel Densest Subfamily} on unrelated machines and let $B^*=\spr{\cF^*}$. Since we run a $\br{\alpha, \beta}$-approximation algorithm for $\ProblemPMC$ with the guessed budget $B^*\leq B\leq 2B^*$, we have that $\spr{\cov\br{\cF, \cU}}\geq \alpha\cdot\spr{\cov\br{\cF^*, \cU}}$ and for every machine $i\in [m]$ we have that $\sum_{S\in \cF\br{i}} c\br{S, i}\leq \beta\cdot 2B$. Therefore, we have that $\Delta\br{\cF, \cU} = \frac{\spr{\cov\br{\cF, \cU}}}{\spr{\cF}}\geq \frac{\alpha\cdot\spr{\cov\br{\cF^*, \cU}}}{\beta\cdot 2B} = \frac{\alpha}{2\beta}\cdot\Delta\br{\cF^*, \cU}$. Since $\beta/\alpha = O\br{\log m/\log \log m}$,  the claim follows.
+\end{proof}

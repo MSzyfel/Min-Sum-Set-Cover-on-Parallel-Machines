@@ -1,0 +1,73 @@
+\section{Parallel Max Coverage}
+\label{sec:pmc}
+
+We present a bicriteria $\br{1-1/e-\epsilon, O\br{\log m/\log\log m}}$-approximation algorithm for $\ProblemPMC$, thus proving Proposition~\ref{prop:pmc-approx}. We start by showing an ILP formulation of $\ProblemPMC$. We modify the standard LP for the set cover problem, by adding machine-indexed variables and constraints capturing the assignment of sets to machines. We then show how to round the solution of the LP relaxation of the ILP to obtain a bicriteria approximation algorithm for $\ProblemPMC$.
+
+We assume that all of the costs are normalized so that for any machine $j\in [m]$, $\sum_{i=1}^{k}c\br{S, j}\leq 1$. This can be achieved by dividing all costs and the budget by an appropriate constant. This transformation does not change the optimal solution, and it allows us to use Chernoff bounds in the analysis of the rounding scheme. Due to this normalization, we can assume that for every $j\in [m]$, $B_j\leq 1$ without loss of generality.
+\subsection{ILP formulation of $\ProblemPMC$}
+\label{subsec:pmc-ilp}
+Let $x_{S,j}$ be a binary variable that is equal to $1$ if set $S$ is assigned to machine $i$, and $0$ otherwise. Let $y_u$ be a binary variable that is equal to $1$ if element $u\in \cU$ is covered by the selected sets, and $0$ otherwise. The ILP formulation of $\ProblemPMC$ can be written as follows:
+\begin{align*}
+    & \max \sum_{u \in \cU} y_u \\
+    \text{s. t.} \quad & \sum_{S \ni u} \sum_{j=1}^m x_{S,j} \geq y_u \quad \forall u \in \cU \\
+    & \sum_{S\in\cS} c_{S,j} \cdot x_{S,j} \leq B_j \quad \forall j \in [m] \\
+    & x_{S,j} \in \{0,1\} \quad \forall S \in \cS,j \in [m] \\
+    & y_u \in \{0,1\} \quad \forall u \in \cU
+\end{align*}
+The first constraint ensures that if an element $u$ is covered, then it must be covered by at least one set $S$ that is assigned to some machine. The second constraint ensures that the total cost of sets assigned to each machine does not exceed $B_j$. The objective function maximizes the number of covered elements.
+\subsection{Rounding the LP relaxation}
+\label{subsec:pmc-rounding}
+To obtain a $\br{1-1/e-\epsilon, O\br{\log m/\log\log m}}$-approximation algorithm for $\ProblemPMC$, we can use the following rounding scheme.
+The LP-based rounding procedure is as follows:
+
+\input{algorithms/alg_pmc_lp_rounding.tex}
+
+We first solve the LP relaxation of the ILP formulation, which allows the variables $x_{S,j}$ and $y_u$ to take values in the range $[0,1]$. We repeat the following process for $\fl{\frac{2-2/e}{\epsilon^2}\cdot\ln n}$ times and pick the best solution: For every machine $i\in [m]$ and every set $S\in \cS$ we select set $S$ for machine $i$ with probability $x_{S,j}$, or we do not select it with probability $1-x_{S,j}$. If a given set is selected for more than one machine, we keep only one occurrence and remove the others. This way we obtain a feasible solution $\cC$ for $\ProblemPMC$. Let $X_{S,j}$ be the random variable that is equal to $1$ if set $S$ is selected for machine $i$, and $0$ otherwise. Let $Y_u$ be the random variable that is equal to $1$ if element $u$ is covered by the selected sets, and $0$ otherwise. Let $C_j=\sum_{S\in\cS} c_{S,j} \cdot X_{S,j}$ be the cost of sets assigned to machine $j$ in the LP solution.  We have the following lemma regarding the exceeding of the budget $B_j$.
+
+
+\begin{lemma}
+    With high probability, for every machine $j\in [m]$ we have that $C_j\leq O\br{\frac{\log m}{\log\log m}}\cdot B_j$.
+\end{lemma}
+\begin{proof}
+    We have $\mathbb{E}[C_j]=\sum_{S\in\cS} c_{S,j} \cdot x_{S,j} \leq B_j$. By chernoff bound with $\delta = \frac{4\ln m}{\ln\ln m}$ we have that:
+\begin{align*}
+    \Pr[C_j > \br{1+\delta}\cdot B_j] &\leq \br{\frac{e^\delta}{(1+\delta)^{1+\delta}}}^{B_j} \leq \e{\delta-\br{\delta+1}\cdot\ln\br{1+\delta}}\\
+    & \leq \e{\delta-\br{\delta+1}\cdot\ln\delta}\leq \e{-\frac{\delta}{2}\cdot\ln\delta}\leq \e{-2\ln m} = 1/m^2
+\end{align*}
+where in the second inequality we used the fact that $B_j\leq 1$, in the third inequality we used the fact that for large enough $\delta$ we have that $\frac{\delta}{2}\cdot\ln\delta \geq \delta - \ln\delta$ and in the fourth inequality we used $\delta\cdot\ln\delta = \frac{4\ln m}{\ln\ln m}\cdot \ln\br{\frac{4\ln m}{\ln\ln m}}\geq \frac{4\ln m}{\ln\ln m}\cdot \ln\br{4\ln m}>4\ln m$.
+
+By applying the union bound we have that the probability that there exists a machine $i\in [m]$ such that $C_j > \br{1+\delta}\cdot B_j$ is at most $1/m$. The claim follows.
+\end{proof}
+\begin{lemma}
+    We have $\mathbb{E}[\spr{\cov\br{\cC}}]\geq \br{1-1/e}\cdot\OPT$.
+\end{lemma}
+\begin{proof}
+    We begin with the following observation. Since the choices for different machines are independent, we have that:
+\begin{align*}
+    \Pr[Y_u] &= 1-\prod_{S\ni u} \prod_{j=1}^m \br{1-\Pr[X_{S,j}]} = 1-\prod_{S\ni u} \prod_{j=1}^m (1-x_{S,j}) \\
+    &\geq 1-\e{-\sum_{S\ni u} \sum_{j=1}^m x_{S,j}} \geq 1-e^{-y_u}
+\end{align*}
+where in the first inequality we used the fact that $1-x \leq e^{-x}$ for every $x\in [0,1]$ and the second inequality follows from the first constraint of the LP. Summing up over all $u\in \cU$ we get that:
+\begin{align*}
+    \mathbb{E}[\spr{\cov\br{\cC}}]= \sum_{u\in \cU}\Pr[Y_u]\geq \sum_{u\in \cU}\br{1-e^{-y_u}} \geq \br{1-\frac{1}{e}}\cdot\sum_{u\in \cU} y_u \geq \br{1-\frac{1}{e}}\cdot\OPT
+\end{align*}
+where in the second inequality we used the fact that $1-e^{-x}\geq \br{1-\frac{1}{e}}\cdot x$ for every $x\in [0,1]$. The claim follows.
+\end{proof}
+\begin{lemma}
+    With probability at least $1-e^{-\frac{\epsilon^2}{2}\cdot\br{1-\frac{1}{e}}}$ we have that $\spr{\cov\br{\cC}} \geq \br{1-1/e-\epsilon}\cdot\mathbb{E}[\spr{\cov\br{\cC}}]$.
+\end{lemma}
+\begin{proof}
+    By applying the Chernoff bound we have the following:
+\begin{align*}
+    \Pr[\spr{\cov\br{\cC}} < \br{1-1/e-\epsilon}\cdot\mathbb{E}[\spr{\cov\br{\cC}}]]
+    & \leq \e{-\frac{\epsilon^2}{2}\cdot\mathbb{E}[\spr{\cov\br{\cC}}]} \\
+    & \leq \e{-\frac{\epsilon^2}{2}\cdot\br{1-\frac{1}{e}}\cdot\OPT} \\
+    & \leq \e{-\frac{\epsilon^2}{2}\cdot\br{1-\frac{1}{e}}}
+\end{align*}
+since we can assume that $\OPT\geq 1$, otherwise the problem is trivial.
+\end{proof}
+By repeating the rounding step $\cl{\frac{2-2/e}{\epsilon^2}\cdot\ln n}$ times, we have that the probability that none of the repetitions yields a solution covering at least $\br{1-1/e-\epsilon}\cdot\OPT$ elements is at most:
+\begin{align*}
+    \e{-\frac{\epsilon^2}{2}\cdot\br{1-\frac{1}{e}}\cdot\cl{\frac{2-2/e}{\epsilon^2}\cdot\ln n}} \leq \e{-\ln n}= \frac{1}{n}.
+\end{align*} 
+The claim follows.
